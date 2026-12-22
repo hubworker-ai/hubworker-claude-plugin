@@ -1,0 +1,12 @@
+{
+  "name": "hubworker",
+  "description": "Plugins do HubWorker para o Claude Code e o Cowork",
+  "owner": { "name": "HubWorker" },
+  "plugins": [
+    {
+      "name": "hubworker",
+      "source": "./plugins/hubworker",
+      "description": "Conecta o Claude ao seu HubWorker (MCP pessoal): consultar quadros, CRM, atendimentos, e-mail e financeiro, e propor mudanças que você aprova no HubWorker."
+    }
+  ]
+}

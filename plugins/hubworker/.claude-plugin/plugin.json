@@ -1,0 +1,16 @@
+{
+  "name": "hubworker",
+  "version": "1.0.0",
+  "description": "Conecta o Claude ao seu HubWorker (MCP pessoal): consultar quadros, CRM, atendimentos, e-mail e financeiro, e propor mudanças que você aprova no HubWorker.",
+  "author": { "name": "HubWorker" },
+  "homepage": "https://app.hubworker.ai/settings",
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "Chave de conexão do HubWorker",
+      "description": "Gere em app.hubworker.ai > Configurações > Conectar ao Claude > Gerar conexão. Cole a chave inteira (começa com hwu_).",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

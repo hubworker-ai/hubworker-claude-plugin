@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hubworker": {
+      "type": "http",
+      "url": "https://api.hubworker.ai/api/mcp/me",
+      "headers": { "Authorization": "Bearer ${user_config.token}" }
+    }
+  }
+}
