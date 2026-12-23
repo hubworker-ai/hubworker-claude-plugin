@@ -9,7 +9,7 @@ vê na tela e **propõe** mudanças que só gravam depois que você aprova no Hu
 2. No Claude Code:
 
    ```
-   /plugin marketplace add kleytonmirandabr/hubworker-claude-plugin
+   /plugin marketplace add hubworker-ai/hubworker-claude-plugin
    /plugin install hubworker@hubworker
    ```
 
