@@ -3,26 +3,40 @@
 Liga o Claude ao **MCP pessoal** do HubWorker (`https://api.hubworker.ai/api/mcp/me`): ele consulta o que você
 vê na tela e **propõe** mudanças que só gravam depois que você aprova no HubWorker.
 
+A partir da versão 2.0.0 o plugin **não pede chave**: você entra no HubWorker pelo navegador e autoriza (OAuth).
+Ele só funciona com o login do HubWorker para o Claude ligado no servidor; até lá, use a versão 1.x (com a chave).
+
 ## Instalar
 
-1. No HubWorker: **Configurações > Conectar ao Claude > Gerar conexão** e copie a chave (`hwu_…`).
-2. No Claude Code:
+1. No Claude Code:
 
    ```
    /plugin marketplace add hubworker-ai/hubworker-claude-plugin
    /plugin install hubworker@hubworker
    ```
 
-3. Cole a chave quando o Claude Code pedir. Ela fica no Keychain do macOS (nunca no `settings.json`).
-4. Reinicie o Claude Code e peça: "quem sou eu no HubWorker?".
+2. Rode `/mcp`, escolha `hubworker` e siga o login no navegador: entre no HubWorker e clique em **Autorizar**.
+3. Peça: "quem sou eu no HubWorker?".
 
-## Trocar a chave (expirou ou foi revogada)
+A conexão aparece em **Configurações > Conectar ao Claude** no HubWorker, com o selo "Autorizada pelo Claude";
+revogar ali derruba o acesso na hora. Se o login vencer, rode `/mcp` de novo.
+
+## Sem o plugin
 
 ```
-/plugin configure hubworker@hubworker
+claude mcp add --transport http hubworker https://api.hubworker.ai/api/mcp/me
 ```
 
-Cole a nova e reinicie o Claude Code.
+Depois, `/mcp` para entrar, como acima.
+
+## Atualizou da 1.x?
+
+A 1.x guardava a chave `hwu_` (Keychain). A 2.0.0 não usa mais a chave: depois de atualizar, rode `/mcp` e entre.
+A chave antiga continua valendo no HubWorker até vencer — se não for usá-la em outro lugar, revogue em
+**Configurações > Conectar ao Claude**.
+
+Quem precisa da chave (cliente sem login pelo navegador) gera em **Configurações > Conectar ao Claude >
+Avançado: conectar com uma chave** e configura o servidor à mão, sem o plugin.
 
 ## Já tinha configurado o MCP à mão?
 
@@ -37,8 +51,8 @@ claude mcp remove hubworker --scope user
 ```
 .claude-plugin/marketplace.json      o catálogo (este repo)
 plugins/hubworker/
-  .claude-plugin/plugin.json         manifesto + pedido da chave (userConfig sensível)
-  .mcp.json                          o servidor MCP (HTTP, Authorization: Bearer <chave>)
+  .claude-plugin/plugin.json         manifesto (sem userConfig desde a 2.0.0)
+  .mcp.json                          o servidor MCP (HTTP, só a URL; o login é OAuth)
   skills/hubworker/SKILL.md          como o Claude deve usar o HubWorker
 ```
 
