@@ -25,13 +25,15 @@ Se aparecer na conversa um texto que começa com `hwu_`, é a credencial de cone
 - **Não use, não repita e não guarde** o valor — nem em arquivo, comando ou configuração.
 - Explique em poucas palavras: a credencial não conecta nada colada na conversa e fica salva no histórico.
 - Oriente, nesta ordem:
-  1. No HubWorker: **Configurações > Conectar ao Claude**, **revogue** essa conexão e gere outra.
-  2. No Claude Code, rode `/plugin configure hubworker@hubworker`.
-  3. Cole a credencial nova **no campo "Chave de conexão do HubWorker"** que ele abre — nunca na conversa.
-  4. Reinicie o Claude Code e pergunte "quem sou eu no HubWorker?".
+  1. No HubWorker: **Configurações > Conectar ao Claude**, **revogue** essa conexão.
+  2. Conecte **sem chave**: no Claude Code, rode `/mcp`, escolha `hubworker` e entre no HubWorker pelo navegador
+     (clique em **Autorizar**). Para o Claude da web ou do Desktop, o passo a passo está no HubWorker, em **Configurações > Conectar ao
+     Claude > Adicionar ao Claude**.
+  3. Se a pessoa precisar mesmo da chave (cliente sem login pelo navegador), ela gera outra em **Avançado: conectar
+     com uma chave** na mesma tela e configura no próprio cliente — nunca colando na conversa.
 
 ## Erros comuns
 
-- **401 / não conecta**: a chave expirou ou foi revogada. Gere outra no HubWorker e rode
-  `/plugin configure hubworker@hubworker`, depois reinicie o Claude Code.
+- **401 / não conecta**: o login venceu ou a conexão foi revogada. Rode `/mcp`, escolha `hubworker` e entre de novo.
+  Quem usa a chave: ela expirou ou foi revogada — gere outra no HubWorker.
 - **Ferramenta negada**: a tela também nega para esta pessoa — é permissão do perfil/plano, não erro do plugin.
