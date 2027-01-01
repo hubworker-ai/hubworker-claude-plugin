@@ -6,7 +6,7 @@
     {
       "name": "hubworker",
       "source": "./plugins/hubworker",
-      "description": "Conecta o Claude ao seu HubWorker (MCP pessoal): consultar quadros, CRM, atendimentos, e-mail e financeiro, e propor mudanças que você aprova no HubWorker."
+      "description": "Conecta o Claude ao seu HubWorker (MCP pessoal): consultar quadros, CRM, atendimentos, e-mail e financeiro, e propor mudanças que só gravam com a sua aprovação."
     }
   ]
 }

@@ -1,10 +1,9 @@
 # Plugin do HubWorker para o Claude Code / Cowork
 
 Liga o Claude ao **MCP pessoal** do HubWorker (`https://api.hubworker.ai/api/mcp/me`): ele consulta o que você
-vê na tela e **propõe** mudanças que só gravam depois que você aprova no HubWorker.
+vê na tela e **propõe** mudanças que só gravam com a sua aprovação.
 
 A partir da versão 2.0.0 o plugin **não pede chave**: você entra no HubWorker pelo navegador e autoriza (OAuth).
-Ele só funciona com o login do HubWorker para o Claude ligado no servidor; até lá, use a versão 1.x (com a chave).
 
 ## Instalar
 
@@ -20,6 +19,18 @@ Ele só funciona com o login do HubWorker para o Claude ligado no servidor; até
 
 A conexão aparece em **Configurações > Conectar ao Claude** no HubWorker, com o selo "Autorizada pelo Claude";
 revogar ali derruba o acesso na hora. Se o login vencer, rode `/mcp` de novo.
+
+## Onde você aprova
+
+Você escolhe em **Configurações > Conectar ao Claude**, na opção **Onde você aprova** de cada conexão:
+
+- **Sempre no HubWorker**: cada mudança espera a sua aprovação no sino do HubWorker.
+- **O dia a dia no Claude**: mudanças simples você confirma na conversa; enviar, excluir, importar e mexer em vários
+  itens continuam no HubWorker.
+- **Tudo no Claude**: você confirma tudo na conversa. Um sim por engano já envia ou exclui.
+
+Aprovar no Claude depende de o administrador liberar essa opção no seu perfil. Não use "permitir sempre" na
+ferramenta de confirmar.
 
 ## Sem o plugin
 
