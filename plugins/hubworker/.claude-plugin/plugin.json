@@ -1,7 +1,7 @@
 {
   "name": "hubworker",
-  "version": "2.0.0",
-  "description": "Conecta o Claude ao seu HubWorker (MCP pessoal): consultar quadros, CRM, atendimentos, e-mail e financeiro, e propor mudanças que você aprova no HubWorker.",
+  "version": "2.0.1",
+  "description": "Conecta o Claude ao seu HubWorker (MCP pessoal): consultar quadros, CRM, atendimentos, e-mail e financeiro, e propor mudanças que só gravam com a sua aprovação.",
   "author": {
     "name": "HubWorker"
   },
